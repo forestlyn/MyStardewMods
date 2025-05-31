@@ -24,6 +24,11 @@ namespace Utility
             return Game1.currentLocation.Name;
         }
 
-        
+        public static string GetLanguage()
+        {
+            if (ModHelper == null)
+                return "ModHelper is null!";
+            return ModHelper.Translation.Locale;
+        }
     }
 }

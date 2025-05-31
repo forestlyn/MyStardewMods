@@ -175,8 +175,8 @@ namespace ShowRealTime
 
             //configMenu.AddBoolOption(
             //    mod: this.ModManifest,
-            //    name: () => "Show date",
-            //    tooltip: () => "If enabled, the clock will show the current date(e.g. 1970/1/1).",
+            //    name: () => "Show dateWithYear",
+            //    tooltip: () => "If enabled, the clock will show the current dateWithYear(e.g. 1970/1/1).",
             //    getValue: () => this.Config.showDate,
             //    setValue: value =>
             //    {

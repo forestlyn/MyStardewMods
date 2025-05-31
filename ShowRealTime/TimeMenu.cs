@@ -28,7 +28,12 @@ namespace ShowRealTime
         /// <summary>
         /// 日期 eg:1970/1/1
         /// </summary>
-        private string date = "";
+        private string dateWithYear = "";
+
+        /// <summary>
+        /// 日期不带年份 eg:1/1
+        /// </summary>
+        private string dateWithoutYear = "";
 
         /// <summary>
         /// 配置
@@ -82,7 +87,8 @@ namespace ShowRealTime
             DateTime now = DateTime.Now;
             time24_String = now.ToString("HH:mm");
             time12_String = now.ToString("hh:mm tt");
-            date = now.ToString("yyyy/M/d");
+            dateWithYear = now.ToString("yyyy/M/d");
+            dateWithoutYear = now.ToString("M/d");
 
             for (int i = 0; i < config.Clocks.Count; i++)
             {
@@ -101,7 +107,7 @@ namespace ShowRealTime
             showTimer += 1;
             if (showTimer < ShowTime)
             {
-                if(drawClockText == false)
+                if (drawClockText == false)
                 {
                     Game1.playSound("drumkit6", null);
                     drawClockText = true;
@@ -151,7 +157,7 @@ namespace ShowRealTime
                 y = config.PositionY;
             }
 
-            if (!config.SetUIPosition&&isInMine)
+            if (!config.SetUIPosition && isInMine)
             {
                 y += 100;
             }
@@ -176,10 +182,23 @@ namespace ShowRealTime
                         (int)(y), (int)contentWidth, (int)contentHeight);
                     contentBatch.Begin(SpriteSortMode.Deferred, this.ContentBlendState,
                         SamplerState.PointClamp, null, new RasterizerState { ScissorTestEnable = true });
-                    contentBatch.DrawString(Game1.smallFont, date, new Vector2(x + 15, y + 20), Color.Black);
-                    y += 100;
-                    contentBatch.DrawString(Game1.smallFont, config.use_24_hour_Clock ? time24_String : time12_String,
-                        new Vector2(x + 50, y), Color.Black);
+                    int x_offset = config.use_24_hour_Clock ? 50 : 30;
+                    //适配一下ko
+                    if (MyHelper.GetLanguage().Contains("ko"))
+                    {
+                        x_offset = 5;
+                        contentBatch.DrawString(Game1.smallFont, dateWithoutYear, new Vector2(x + 15, y + 20), Color.Black);
+                        y += 100;
+                        contentBatch.DrawString(Game1.smallFont, config.use_24_hour_Clock ? time24_String : time12_String,
+    new Vector2(x + x_offset, y), Color.Black);
+                    }
+                    else
+                    {
+                        contentBatch.DrawString(Game1.smallFont, dateWithYear, new Vector2(x + 15, y + 20), Color.Black);
+                        y += 100;
+                        contentBatch.DrawString(Game1.smallFont, config.use_24_hour_Clock ? time24_String : time12_String,
+    new Vector2(x + x_offset, y), Color.Black);
+                    }
                     contentBatch.End();
 
                     if (drawClockText)
