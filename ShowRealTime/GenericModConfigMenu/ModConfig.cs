@@ -7,7 +7,7 @@ namespace ShowRealTime
     public class ModConfig
     {
         public bool use_24_hour_Clock { get; set; } = true;
-        //public bool showDate { get; set; } = true;
+        public bool ShowDate { get; set; } = true;
 
         public int ClockNum { get; set; } = 3;
 

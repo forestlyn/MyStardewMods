@@ -137,9 +137,6 @@ namespace ShowRealTime
             ColorDestinationBlend = Blend.InverseSourceAlpha
         };
 
-        public bool ShowDate { get; internal set; }
-        public bool Is24Hour { get; internal set; }
-
         public void Draw(SpriteBatch b)
         {
             float scale = 3.5f;
@@ -187,15 +184,29 @@ namespace ShowRealTime
                     if (MyHelper.GetLanguage().Contains("ko"))
                     {
                         x_offset = 5;
-                        contentBatch.DrawString(Game1.smallFont, dateWithoutYear, new Vector2(x + 15, y + 20), Color.Black);
-                        y += 100;
+                        if (config.ShowDate)
+                        {
+                            contentBatch.DrawString(Game1.smallFont, dateWithoutYear, new Vector2(x + 15, y + 20), Color.Black);
+                            y += 100;
+                        }
+                        else
+                        {
+                            y += 5;
+                        }
                         contentBatch.DrawString(Game1.smallFont, config.use_24_hour_Clock ? time24_String : time12_String,
     new Vector2(x + x_offset, y), Color.Black);
                     }
                     else
                     {
-                        contentBatch.DrawString(Game1.smallFont, dateWithYear, new Vector2(x + 15, y + 20), Color.Black);
-                        y += 100;
+                        if (config.ShowDate)
+                        {
+                            contentBatch.DrawString(Game1.smallFont, dateWithYear, new Vector2(x + 15, y + 20), Color.Black);
+                            y += 100;
+                        }
+                        else
+                        {
+                            y += 5;
+                        }
                         contentBatch.DrawString(Game1.smallFont, config.use_24_hour_Clock ? time24_String : time12_String,
     new Vector2(x + x_offset, y), Color.Black);
                     }
@@ -227,6 +238,12 @@ namespace ShowRealTime
         internal void IsInMine(bool isInMine)
         {
             this.isInMine = isInMine;
+        }
+
+        internal void UpdateSprite(MySprite newSprite)
+        {
+            mySprite = newSprite;
+            initialize(0, 0, mySprite.Sprite.Width, mySprite.Sprite.Height, false);
         }
     }
 }

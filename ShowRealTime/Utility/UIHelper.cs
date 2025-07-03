@@ -39,6 +39,12 @@ namespace Utility
         public Texture2D Sheet => Game1.content.Load<Texture2D>("LooseSprites\\Cursors.zh-CN");
         public Rectangle Sprite => new Rectangle(357, 431, 46, 40);
     }
+
+    public class TimeBoarderOnlyTime : MySprite
+    {
+        public Texture2D Sheet => Game1.content.Load<Texture2D>("LooseSprites\\Cursors.zh-CN");
+        public Rectangle Sprite => new Rectangle(357, 458, 48, 15);
+    }
     public static class UIHelper
     {
         public static bool IsRenderingNormally()

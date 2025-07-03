@@ -55,10 +55,11 @@ namespace ShowRealTime
         private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
         {
             InitConfig();
-            timeMenu = new TimeMenu(helper, Config, new TimeBorderWithoutCycle());
+            MySprite mySprite = Config.ShowDate ? new TimeBorderWithoutCycle() : new TimeBoarderOnlyTime();
+            timeMenu = new TimeMenu(helper, Config, mySprite);
             IsInMineEvent += timeMenu.IsInMine;
         }
-        
+
 
         #region ModConfig
         private void InitConfig()
@@ -77,7 +78,7 @@ namespace ShowRealTime
                 reset: () => this.Config = new ModConfig(),
                 save: () => this.Helper.WriteConfig(this.Config)
             );
-            
+
             // add options
             configMenu.AddBoolOption(
                 mod: this.ModManifest,
@@ -91,6 +92,20 @@ namespace ShowRealTime
                 }
             );
 
+            configMenu.AddBoolOption(
+                mod: this.ModManifest,
+                name: () => MyHelper.GetTranslation("ShowDate"),
+                tooltip: () => "Restart required for changes to take effect.",
+                getValue: () => this.Config.ShowDate,
+                setValue: value =>
+                {
+                    this.Config.ShowDate = value;
+                    if (timeMenu != null)
+                    {
+                        timeMenu.UpdateSprite(value ? new TimeBorderWithoutCycle() : new TimeBoarderOnlyTime());
+                    }
+                }
+            );
 
             for (int i = 0; i < Config.ClockNum - Config.Clocks.Count; i++)
             {
@@ -173,16 +188,7 @@ namespace ShowRealTime
                 interval: 10
             );
 
-            //configMenu.AddBoolOption(
-            //    mod: this.ModManifest,
-            //    name: () => "Show dateWithYear",
-            //    tooltip: () => "If enabled, the clock will show the current dateWithYear(e.g. 1970/1/1).",
-            //    getValue: () => this.Config.showDate,
-            //    setValue: value =>
-            //    {
-            //        this.Config.showDate = value;
-            //    }
-            //);
+
 
         }
         #endregion
