@@ -1,5 +1,7 @@
 # My Stardew Valley mods
 
+这个分支是为了安卓适配的mods
+
 ## BetterFarmComputer
 
 [MyStardewMods/BetterFarmComputer/doc/Readme.md at master · forestlyn/MyStardewMods](https://github.com/forestlyn/MyStardewMods/blob/master/BetterFarmComputer/doc/Readme.md)

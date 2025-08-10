@@ -69,14 +69,16 @@ namespace BetterFarmComputer
         public MyMenu(ModEntry modEntry)
         {
             this.modEntry = modEntry;
-            var viewport = Game1.graphics.GraphicsDevice.Viewport;
-            this.width = 1280;
-            this.height = 720;
+            var viewport = Game1.uiViewport;
+            //MyLog.Log($"{viewport.X} {viewport.Y} viewport.Width: {viewport.Width} viewport.Height: {viewport.Height}", StardewModdingAPI.LogLevel.Debug);
+            this.width = viewport.Width - 200;
+            this.height = viewport.Height - 128;
             this.xPositionOnScreen = (viewport.Width - width) / 2;
             this.yPositionOnScreen = (viewport.Height - height) / 2;
             initialize(xPositionOnScreen, yPositionOnScreen, width, height, true);
             //MyLog.Log($"width: {this.width} height:{this.height} xPositionOnScreen:{xPositionOnScreen} " +
             //    $"yPositionOnScreen:{yPositionOnScreen}", StardewModdingAPI.LogLevel.Debug);
+
 
             this.ScrollUpButton = new ClickableTextureComponent(Rectangle.Empty, Icons.Sheet, Icons.UpArrow, 1);
             this.ScrollDownButton = new ClickableTextureComponent(Rectangle.Empty, Icons.Sheet, Icons.DownArrow, 1);
@@ -235,7 +237,7 @@ namespace BetterFarmComputer
 
             int x = this.xPositionOnScreen;
             int y = this.yPositionOnScreen;
-            const int gutter = 40;
+            const int gutter = 30;
             float leftOffset = gutter;
             float topOffset = gutter;
             float contentWidth = this.width - gutter * 2;
@@ -279,9 +281,9 @@ namespace BetterFarmComputer
                             }
                             maxYDelta = Math.Max(maxYDelta, y - yPositionOnScreen);
                             if (CurrentIndex == 0)
-                                x += 370;
+                                x += 260;
                             else if (CurrentIndex == 1)
-                                x += 500;
+                                x += 400;
                             y = yPositionOnScreen;
                         }
                         topOffset += maxYDelta;
